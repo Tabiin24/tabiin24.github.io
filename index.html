@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabiin Navarasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fbfbfd;
+  --bg-alt: #f5f5f7;
+  --card: #ffffff;
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.1);
+  --link: #0066cc;
+  --btn: #0071e3;
+  --btn-fg: #ffffff;
+  --nav-bg: rgba(251, 251, 253, 0.8);
+  --band: #000000;
+  --band-deep: #000000;
+  --band-fg: #f5f5f7;
+  --band-muted: #a1a1a6;
+  --win-bg: #1c1c1e;
+  --win-bar: #2c2c2e;
+  --pv-bg: #ffffff;
+  --pv-fg: #1d1d1f;
+  --c-text: #e8e8ed;
+  --c-tag: #6cb6ff;
+  --c-attr: #f0a56b;
+  --c-dim: #7c7c82;
+  --dot-r: #ff5f57;
+  --dot-y: #febc2e;
+  --dot-g: #28c840;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #000000;
+    --bg-alt: #0b0b0c;
+    --card: #1c1c1e;
+    --fg: #f5f5f7;
+    --muted: #a1a1a6;
+    --line: rgba(255, 255, 255, 0.14);
+    --link: #2997ff;
+    --nav-bg: rgba(0, 0, 0, 0.72);
+    --band: #2c2c2e;
+    --band-deep: #161618;
+    --pv-bg: #1c1c1e;
+    --pv-fg: #f5f5f7;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.47;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; }
+a { color: var(--link); text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 48px; }
+.brand { color: var(--fg); font-weight: 600; font-size: 0.9375rem; letter-spacing: -0.01em; white-space: nowrap; }
+.nav nav { min-width: 0; }
+.nav ul { display: flex; gap: 1.5rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.nav ul::-webkit-scrollbar { display: none; }
+.nav li a { color: var(--fg); opacity: 0.8; font-size: 0.8125rem; white-space: nowrap; transition: opacity 0.2s; }
+.nav li a:hover { opacity: 1; }
+
+/* Shared type */
+.eyebrow { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.h2 { font-size: clamp(2rem, 5.5vw, 3.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; margin-top: 0.5rem; }
+.sec-head { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+
+/* Hero */
+.hero { padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 7vw, 6rem); text-align: center; }
+.portrait { display: block; width: 7.5rem; height: 7.5rem; margin: 0 auto 1.5rem; border-radius: 50%; object-fit: cover; object-position: 50% 30%; box-shadow: 0 0 0 1px var(--line), 0 16px 36px -14px rgba(0, 0, 0, 0.4); }
+.hero-title { font-size: clamp(2.5rem, 8.2vw, 5.75rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; margin-top: 1rem; }
+.hero-title span { display: block; color: var(--muted); }
+.lead { max-width: 40rem; margin: 1.5rem auto 0; font-size: clamp(1.1rem, 2.2vw, 1.4rem); line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; margin-top: 2rem; }
+.btn { display: inline-flex; align-items: center; height: 2.75rem; padding: 0 1.4rem; border-radius: 980px; background: var(--btn); color: var(--btn-fg); font-size: 1.0625rem; font-weight: 500; transition: filter 0.2s; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--band-fg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34); }
+.btn.ghost:hover { filter: none; background: rgba(255, 255, 255, 0.08); }
+.more { font-size: 1.0625rem; }
+.more::after { content: " \203A"; }
+.more:hover { text-decoration: underline; }
+
+/* Code window */
+.stage { max-width: 960px; margin: clamp(2.5rem, 6vw, 4.5rem) auto 0; transform-origin: top center; transform: scale(0.96); text-align: left; }
+.win { background: var(--win-bg); border-radius: 1.25rem; overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line); }
+.win-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1rem; background: var(--win-bar); }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.dot.r { background: var(--dot-r); }
+.dot.y { background: var(--dot-y); }
+.dot.g { background: var(--dot-g); }
+.win-title { margin-left: 0.75rem; font: 500 0.75rem var(--mono); color: var(--c-dim); }
+.win-body { display: grid; grid-template-columns: 1.15fr 1fr; }
+.code { min-width: 0; margin: 0; padding: 1.25rem 1rem; overflow-x: auto; font: 400 0.8125rem/1.8 var(--mono); color: var(--c-text); white-space: normal; counter-reset: l; tab-size: 2; }
+.line { display: block; white-space: pre; counter-increment: l; }
+.line::before { content: counter(l); display: inline-block; width: 2ch; margin-right: 1.75ch; text-align: right; color: var(--c-dim); user-select: none; }
+.tg { color: var(--c-tag); }
+.at { color: var(--c-attr); }
+.preview { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding: 2rem; min-height: 12rem; background: var(--pv-bg); color: var(--pv-fg); border-left: 1px solid var(--line); }
+.pv-h { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.pv-p { color: var(--muted); font-size: 1.0625rem; }
+
+/* Statement */
+.statement-sec { padding-block: clamp(4rem, 10vw, 8rem); }
+.statement { margin-top: 1rem; max-width: 52rem; font-size: clamp(1.75rem, 4.6vw, 3.25rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; text-wrap: pretty; }
+.statement .w { transition: opacity 0.15s linear; }
+
+/* Bento */
+.alt { background: var(--bg-alt); }
+.sec { padding-block: clamp(4rem, 9vw, 7rem); }
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.tile { grid-column: span 2; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-height: 17rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 1.75rem; background: var(--card); }
+.tile.wide { grid-column: span 4; min-height: 22rem; }
+.tile.full { grid-column: span 6; min-height: 14rem; }
+.tile.dark { background: var(--band); color: var(--band-fg); }
+.tile .label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.tile h3 { margin-top: 0.6rem; font-size: clamp(1.5rem, 3vw, 2.125rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+.tile.wide h3 { font-size: clamp(1.9rem, 4.2vw, 3.25rem); letter-spacing: -0.03em; max-width: 18ch; }
+.tile p { font-size: 1.0625rem; line-height: 1.45; color: var(--muted); max-width: 34rem; text-wrap: pretty; }
+.tile.dark .label, .tile.dark p { color: var(--band-muted); }
+.tile-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+
+/* Brands */
+.brands { display: flex; flex-direction: column; gap: 0.25rem; }
+.brands li { font-size: clamp(2.25rem, 8vw, 5.25rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; overflow-wrap: anywhere; }
+
+/* Skills list */
+.specs { border-bottom: 1px solid var(--line); }
+.spec { display: grid; grid-template-columns: minmax(7rem, 1fr) 3fr; gap: 0.5rem 2rem; padding-block: 1.4rem; border-top: 1px solid var(--line); }
+.spec dt { font-size: 1.0625rem; font-weight: 600; }
+.spec dd { min-width: 0; font-size: 1.0625rem; color: var(--muted); }
+
+/* Closing */
+.close { background: var(--band-deep); color: var(--band-fg); text-align: center; padding-block: clamp(5rem, 12vw, 9rem) 2rem; }
+.close .h2 { font-size: clamp(2.25rem, 6.5vw, 4.5rem); max-width: 16ch; margin: 0 auto; }
+.close p.sub { max-width: 34rem; margin: 1.25rem auto 0; font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--band-muted); text-wrap: pretty; }
+.foot { margin-top: clamp(4rem, 9vw, 7rem); padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 0.75rem; color: var(--band-muted); }
+
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { grid-column: span 1; min-height: 15rem; }
+  .tile.wide { grid-column: span 2; min-height: 18rem; }
+  .tile.full { grid-column: span 2; min-height: 13rem; }
+}
+@media (max-width: 720px) {
+  .win-body { grid-template-columns: 1fr; }
+  .preview { border-left: 0; border-top: 1px solid var(--line); }
+  .spec { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .tile.wide, .tile.full { grid-column: span 1; }
+  .nav ul { gap: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .stage { transform: none; }
+  .statement .w, .btn, .nav li a { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Tabiin Navarasa</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#brands">Brands</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <img class="portrait" src="tabiin.png" width="120" height="120" alt="Portrait of Tabiin Navarasa">
+      <p class="eyebrow">BSc Computer Science &middot; City St George&rsquo;s, University of London</p>
+      <h1 class="hero-title" id="hero-title">Tabiin Navarasa<span>Builds for the web. Works well with people.</span></h1>
+      <p class="lead">A Computer Science student with hands-on experience in web development, sales, teaching, lifeguarding and leading a university society.</p>
+      <div class="cta">
+        <a class="btn" href="#experience">See my experience</a>
+        <a class="more" href="https://github.com/Tabiin24" rel="noopener">GitHub</a>
+        <a class="more" href="https://www.linkedin.com/in/tabiin-navarasa-656359212/" rel="noopener">LinkedIn</a>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="win" role="img" aria-label="A code window showing a short HTML page on the left and the page it produces on the right">
+          <div class="win-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="win-title">index.html</span>
+          </div>
+          <div class="win-body">
+            <pre class="code" aria-hidden="true"><code><span class="line"><span class="tg">&lt;!doctype html&gt;</span></span><span class="line"><span class="tg">&lt;html</span> <span class="at">lang</span>=<span class="at">"en"</span><span class="tg">&gt;</span></span><span class="line">  <span class="tg">&lt;head&gt;</span></span><span class="line">    <span class="tg">&lt;title&gt;</span>Hello<span class="tg">&lt;/title&gt;</span></span><span class="line">  <span class="tg">&lt;/head&gt;</span></span><span class="line">  <span class="tg">&lt;body&gt;</span></span><span class="line">    <span class="tg">&lt;h1&gt;</span>Hello, I'm Tabiin.<span class="tg">&lt;/h1&gt;</span></span><span class="line">    <span class="tg">&lt;p&gt;</span>Built with HTML.<span class="tg">&lt;/p&gt;</span></span><span class="line">  <span class="tg">&lt;/body&gt;</span></span><span class="line"><span class="tg">&lt;/html&gt;</span></span></code></pre>
+            <div class="preview" aria-hidden="true">
+              <div class="pv-h">Hello, I'm Tabiin.</div>
+              <div class="pv-p">Built with HTML.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement-sec" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <p class="eyebrow" id="about-h">About</p>
+      <h2 class="statement" id="statement">From a busy warehouse to a lifeguard&rsquo;s chair to a society committee to a code editor, the approach stays the same: pay attention, communicate clearly and look after the people around you.</h2>
+    </div>
+  </section>
+
+  <section class="sec alt" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Experience &amp; education</p>
+        <h2 class="h2" id="exp-h">A closer look.</h2>
+      </div>
+      <div class="bento">
+        <article class="tile wide dark">
+          <div>
+            <p class="label">Part-time &middot; Sep 2024 &ndash; Present</p>
+            <h3>Salesperson at Fizz Experience &amp; WDS</h3>
+          </div>
+          <p>I demonstrate and promote products directly to customers at Warehouse Demo Services, tailoring each pitch to their needs and showing the key features and benefits.</p>
+        </article>
+        <article class="tile">
+          <div>
+            <p class="label">Education &middot; 2023 &ndash; 2027</p>
+            <h3>BSc Computer Science</h3>
+          </div>
+          <p>City St George&rsquo;s, University of London. Before that, a BTEC in Information Technology at Holy Family Catholic School and Sixth Form, earning a Distinction.</p>
+        </article>
+        <article class="tile">
+          <div>
+            <p class="label">Leadership &middot; Oct 2024 &ndash; Jul 2025</p>
+            <h3>President, City Esports Society</h3>
+          </div>
+          <p>Led the committee and day-to-day running, grew the community and organised events, tournaments and social nights, working with the Students&rsquo; Union.</p>
+        </article>
+        <article class="tile">
+          <div>
+            <p class="label">Teaching &middot; Jan 2019 &ndash; Jul 2020</p>
+            <h3>Teacher at Kumon</h3>
+          </div>
+          <p>Supported students in Maths at Kumon in Chingford by marking worksheets accurately, giving clear feedback and helping them work through problems one to one.</p>
+        </article>
+        <article class="tile">
+          <div>
+            <p class="label">Lifeguarding</p>
+            <h3>Safety and teamwork</h3>
+          </div>
+          <p>Lifeguarding experience, working alongside a team where clear communication matters.</p>
+        </article>
+        <article class="tile full">
+          <div>
+            <p class="label">Web development</p>
+            <h3>Building websites</h3>
+          </div>
+          <div class="tile-foot">
+            <p>I develop websites and know my way around HTML.</p>
+            <a class="more" href="https://github.com/Tabiin24" rel="noopener">See my GitHub</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="brands" aria-labelledby="brands-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Brands</p>
+        <h2 class="h2" id="brands-h">Worked alongside at WDS.</h2>
+      </div>
+      <ul class="brands">
+        <li>Lindt Chocolate</li>
+        <li>Weider Health</li>
+        <li>Trip</li>
+        <li>Costco</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec alt" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Skills</p>
+        <h2 class="h2" id="skills-h">At a glance.</h2>
+      </div>
+      <dl class="specs">
+        <div class="spec"><dt>Studying</dt><dd>BSc Computer Science, City St George&rsquo;s, University of London</dd></div>
+        <div class="spec"><dt>Web</dt><dd>Website development and HTML</dd></div>
+        <div class="spec"><dt>Sales</dt><dd>Product demonstration and promotion at Fizz Experience &amp; WDS</dd></div>
+        <div class="spec"><dt>Leadership</dt><dd>Team leadership, financial planning and advertising as President of City Esports Society</dd></div>
+        <div class="spec"><dt>Teamwork</dt><dd>Lifeguarding alongside a team, and working with brands at WDS</dd></div>
+        <div class="spec"><dt>Teaching</dt><dd>Maths support for students at Kumon</dd></div>
+        <div class="spec"><dt>Languages</dt><dd>English (native), German (elementary)</dd></div>
+      </dl>
+    </div>
+  </section>
