@@ -210,6 +210,26 @@ ul { list-style: none; }
 .chip.primary { background: var(--btn); color: var(--btn-fg); }
 .chip.primary:hover { background: var(--btn); filter: brightness(1.1); }
 .contact-card a:focus-visible, .contact-card button:focus-visible { outline-color: var(--band-link); }
+
+/* Envelope that opens when the contact section scrolls into view */
+.mail { position: relative; margin-top: clamp(2.5rem, 6vw, 4rem); }
+.mail .contact-grid { margin-top: 0; }
+.mail-envelope { display: none; }
+.mail.mail-ready .mail-envelope { display: grid; place-items: center; position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity 0.5s ease 0.75s, transform 0.7s ease 0.75s; }
+.mail.is-open .mail-envelope { opacity: 0; transform: translateY(2.5rem) scale(0.94); }
+.env { position: relative; width: min(15rem, 70vw); aspect-ratio: 3 / 2; perspective: 700px; filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55)); }
+.env span { position: absolute; display: block; }
+.env-back { inset: 0; border-radius: 0.9rem; background: #1c1c1e; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.env-front { inset: 0; border-radius: 0.9rem; background: #343437; clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
+.env-flap { top: 0; left: 0; right: 0; height: 55%; border-radius: 0.9rem 0.9rem 0 0; background: #4a4a4d; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.1s; }
+.mail.is-open .env-flap { transform: rotateX(180deg); }
+.mail.mail-ready .contact-card { opacity: 0; transform: translateY(1.5rem) scale(0.96); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.mail.mail-ready:not(.is-open) .contact-card { pointer-events: none; }
+.mail.mail-ready.is-open .contact-card { opacity: 1; transform: none; }
+.mail.is-open .contact-card:nth-child(1) { transition-delay: 0.55s; }
+.mail.is-open .contact-card:nth-child(2) { transition-delay: 0.7s; }
+.mail.is-open .contact-card:nth-child(3) { transition-delay: 0.85s; }
+
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-card { min-height: 0; }
@@ -370,37 +390,47 @@ ul { list-style: none; }
     <h2 class="h2">Let&rsquo;s talk.</h2>
     <p class="sub">Get in touch about any opportunities.</p>
 
-    <div class="contact-grid">
-      <article class="contact-card">
-        <div>
-          <p class="contact-label">Email</p>
-          <p class="contact-value">Tabiin.Navarasa@outlook.com</p>
+    <div class="mail" id="mail">
+      <div class="mail-envelope" aria-hidden="true">
+        <div class="env">
+          <span class="env-back"></span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
         </div>
-        <div class="contact-actions">
-          <a class="chip primary" href="mailto:Tabiin.Navarasa@outlook.com">Send an email</a>
-          <button class="chip" type="button" id="copy-email" data-email="Tabiin.Navarasa@outlook.com" aria-live="polite">Copy address</button>
-        </div>
-      </article>
+      </div>
 
-      <article class="contact-card">
-        <div>
-          <p class="contact-label">LinkedIn</p>
-          <p class="contact-text">Connect with me or send a message about an opportunity.</p>
-        </div>
-        <div class="contact-actions">
-          <a class="chip primary" href="https://www.linkedin.com/in/tabiin-navarasa-656359212/" rel="noopener">Open LinkedIn</a>
-        </div>
-      </article>
+      <div class="contact-grid">
+        <article class="contact-card">
+          <div>
+            <p class="contact-label">Email</p>
+            <p class="contact-value">Tabiin.Navarasa@outlook.com</p>
+          </div>
+          <div class="contact-actions">
+            <a class="chip primary" href="mailto:Tabiin.Navarasa@outlook.com">Send an email</a>
+            <button class="chip" type="button" id="copy-email" data-email="Tabiin.Navarasa@outlook.com" aria-live="polite">Copy address</button>
+          </div>
+        </article>
 
-      <article class="contact-card">
-        <div>
-          <p class="contact-label">GitHub</p>
-          <p class="contact-text">See my projects and code.</p>
-        </div>
-        <div class="contact-actions">
-          <a class="chip" href="https://github.com/Tabiin24" rel="noopener">Open GitHub</a>
-        </div>
-      </article>
+        <article class="contact-card">
+          <div>
+            <p class="contact-label">LinkedIn</p>
+            <p class="contact-text">Connect with me or send a message about an opportunity.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="chip primary" href="https://www.linkedin.com/in/tabiin-navarasa-656359212/" rel="noopener">Open LinkedIn</a>
+          </div>
+        </article>
+
+        <article class="contact-card">
+          <div>
+            <p class="contact-label">GitHub</p>
+            <p class="contact-text">See my projects and code.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="chip" href="https://github.com/Tabiin24" rel="noopener">Open GitHub</a>
+          </div>
+        </article>
+      </div>
     </div>
 
     <p class="foot">&copy; 2026 Tabiin Navarasa</p>
@@ -492,6 +522,25 @@ ul { list-style: none; }
       fallback();
     }
   });
+})();
+
+/* The envelope opens when the contact section scrolls into view */
+(function () {
+  var mail = document.getElementById("mail");
+  if (!mail) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+
+  mail.classList.add("mail-ready");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        mail.classList.add("is-open");
+        io.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  io.observe(mail);
 })();
 </script>
 </body>
