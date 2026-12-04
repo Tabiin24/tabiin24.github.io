@@ -196,6 +196,37 @@ ul { list-style: none; }
   .statement .w, .btn, .nav li a { transition: none; }
 }
 
+/* Recognition */
+.praise { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.praise-side { display: grid; grid-template-rows: auto 1fr; gap: 1rem; min-width: 0; }
+.mailwin { --hl: rgba(0, 113, 227, 0.14); min-width: 0; border-radius: 1.75rem; overflow: hidden; background: var(--card); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--line); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mailwin { --hl: rgba(41, 151, 255, 0.3); } }
+:root[data-theme="dark"] .mailwin { --hl: rgba(41, 151, 255, 0.3); }
+.mailwin-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--line); }
+.mailwin-title { margin-left: 0.75rem; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.mail-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem 1.25rem; padding: 1.25rem clamp(1.25rem, 3vw, 2rem); border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+.mail-meta dt { color: var(--muted); }
+.mail-meta dd { min-width: 0; overflow-wrap: anywhere; }
+.mail-subject { font-weight: 600; }
+.mail-body { padding: clamp(1.25rem, 3vw, 2rem); }
+.mail-body p { max-width: 40rem; font-size: clamp(1.05rem, 1.6vw, 1.175rem); line-height: 1.65; text-wrap: pretty; }
+.mail-body strong { font-weight: 600; background: linear-gradient(transparent 60%, var(--hl) 60%); }
+.praise-photo { margin: 0; min-width: 0; border-radius: 1.75rem; overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+.praise-photo img { display: block; width: 100%; height: auto; aspect-ratio: 562 / 374; object-fit: cover; }
+.praise-photo figcaption { display: grid; gap: 0.35rem; padding: 1.1rem 1.4rem 1.3rem; }
+.praise-photo figcaption p:last-child { font-size: 1rem; line-height: 1.45; color: var(--muted); }
+.praise-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.praise-quote { margin: 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: clamp(1.5rem, 3vw, 2rem); border-radius: 1.75rem; background: var(--band); color: var(--band-fg); }
+.praise-quote blockquote { margin: 0; font-size: clamp(1.4rem, 2.6vw, 1.85rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+.praise-quote figcaption { font-size: 0.9375rem; line-height: 1.45; color: var(--band-muted); }
+@media (max-width: 900px) {
+  .praise { grid-template-columns: minmax(0, 1fr); }
+  .praise-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .praise-side { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Contact */
 .close { --band-link: #2997ff; }
 .close .eyebrow { color: var(--band-muted); }
@@ -250,6 +281,7 @@ ul { list-style: none; }
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#brands">Brands</a></li>
+        <li><a href="#recognition">Recognition</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -366,7 +398,47 @@ ul { list-style: none; }
     </div>
   </section>
 
-  <section class="sec alt" id="skills" aria-labelledby="skills-h">
+  <section class="sec alt" id="recognition" aria-labelledby="recog-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Recognition</p>
+        <h2 class="h2" id="recog-h">In a customer&rsquo;s words.</h2>
+      </div>
+      <div class="praise">
+        <article class="mailwin" aria-label="Feedback email from a Costco member">
+          <div class="mailwin-bar" aria-hidden="true">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="mailwin-title">Member feedback</span>
+          </div>
+          <dl class="mail-meta">
+            <dt>From</dt><dd>A Costco member, Chingford</dd>
+            <dt>To</dt><dd>Costco Member Services</dd>
+            <dt>Date</dt><dd>13 September 2026</dd>
+            <dt>Subject</dt><dd class="mail-subject">Regarding a staff at Chingford Costco</dd>
+          </dl>
+          <div class="mail-body">
+            <p>I&rsquo;m writing to share my appreciation for a staff member at the Chingford Costco branch named Tabiin, who assisted me on Monday, 10th August. When I accidentally left my phone and wallet behind, <strong>he made sure both were returned to me safely</strong>. When I tried to thank him with a tip, <strong>he politely declined</strong>, saying it was simply his duty to make sure my belongings were returned. He explained the product to me during his demonstration, taking care to walk through the pricing clearly, and he was equally attentive to other customers nearby. He was kind with a bright smile, genuinely happy in his work, and it was refreshing to see someone put in that level of effort and care. I hope this feedback reaches him, and that he receives the recognition he deserves for representing your team so well. He didn&rsquo;t accept my tip, but hopefully you will do something that would recognise his helpful attitude.</p>
+          </div>
+        </article>
+
+        <div class="praise-side">
+          <figure class="praise-photo">
+            <img src="recognition.jpg" width="562" height="374" loading="lazy" alt="Tabiin at Costco Chingford holding a thank-you reward voucher">
+            <figcaption>
+              <p class="praise-label">WDS reward</p>
+              <p>WDS gave me a reward voucher after the feedback reached the team.</p>
+            </figcaption>
+          </figure>
+          <figure class="praise-quote">
+            <blockquote>&ldquo;Thank you, Tabiin &ndash; a brilliant example for us all!&rdquo;</blockquote>
+            <figcaption>Demo News, the WDS staff newsletter, which featured the story.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="skills" aria-labelledby="skills-h">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Skills</p>
