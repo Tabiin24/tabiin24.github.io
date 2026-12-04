@@ -200,7 +200,10 @@ ul { list-style: none; }
 .close { --band-link: #2997ff; }
 .close .eyebrow { color: var(--band-muted); }
 .contact-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 1rem; margin-top: clamp(2.5rem, 6vw, 4rem); text-align: left; }
-.contact-card { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; min-height: 12rem; padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: 1.5rem; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.mail-item { --i: 0; --ew: min(12rem, 60vw); position: relative; display: flex; min-width: 0; }
+.mail-item:nth-child(2) { --i: 1; }
+.mail-item:nth-child(3) { --i: 2; }
+.contact-card { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; min-height: 13rem; padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: 1.5rem; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
 .contact-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--band-muted); }
 .contact-value { margin-top: 0.6rem; font-size: clamp(1.05rem, 2vw, 1.2rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; overflow-wrap: anywhere; }
 .contact-text { margin-top: 0.6rem; font-size: 1.0625rem; line-height: 1.45; color: var(--band-muted); text-wrap: pretty; }
@@ -211,28 +214,26 @@ ul { list-style: none; }
 .chip.primary:hover { background: var(--btn); filter: brightness(1.1); }
 .contact-card a:focus-visible, .contact-card button:focus-visible { outline-color: var(--band-link); }
 
-/* Envelope that opens when the contact section scrolls into view */
-.mail { position: relative; margin-top: clamp(2.5rem, 6vw, 4rem); }
-.mail .contact-grid { margin-top: 0; }
-.mail-envelope { display: none; }
-.mail.mail-ready .mail-envelope { display: grid; place-items: center; position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity 0.5s ease 0.75s, transform 0.7s ease 0.75s; }
-.mail.is-open .mail-envelope { opacity: 0; transform: translateY(2.5rem) scale(0.94); }
-.env { position: relative; width: min(15rem, 70vw); aspect-ratio: 3 / 2; perspective: 700px; filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55)); }
+/* One envelope per card. It opens when its card scrolls into view and closes when it scrolls away. */
+.mail-envelope { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+.env { position: relative; width: var(--ew); aspect-ratio: 3 / 2; margin-top: calc(var(--ew) * 0.37); perspective: 700px; filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55)); }
 .env span { position: absolute; display: block; }
 .env-back { inset: 0; border-radius: 0.9rem; background: #1c1c1e; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
 .env-front { inset: 0; border-radius: 0.9rem; background: #343437; clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
-.env-flap { top: 0; left: 0; right: 0; height: 55%; border-radius: 0.9rem 0.9rem 0 0; background: #4a4a4d; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.1s; }
-.mail.is-open .env-flap { transform: rotateX(180deg); }
-.mail.mail-ready .contact-card { opacity: 0; transform: translateY(1.5rem) scale(0.96); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.mail.mail-ready:not(.is-open) .contact-card { pointer-events: none; }
-.mail.mail-ready.is-open .contact-card { opacity: 1; transform: none; }
-.mail.is-open .contact-card:nth-child(1) { transition-delay: 0.55s; }
-.mail.is-open .contact-card:nth-child(2) { transition-delay: 0.7s; }
-.mail.is-open .contact-card:nth-child(3) { transition-delay: 0.85s; }
+.env-flap { top: 0; left: 0; right: 0; height: 55%; border-radius: 0.9rem 0.9rem 0 0; background: #4a4a4d; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; }
+
+/* Closed (also the timing used while closing) */
+.mail-item.mail-ready .mail-envelope { transition: opacity 0.35s ease, transform 0.5s ease; }
+.mail-item.mail-ready .env-flap { transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1) 0.2s; }
+.mail-item.mail-ready .contact-card { opacity: 0; transform: translateY(1.5rem) scale(0.96); pointer-events: none; transition: opacity 0.3s ease, transform 0.4s ease; }
+
+/* Open (timing used while opening, staggered across the cards) */
+.mail-item.is-open .mail-envelope { opacity: 0; transform: translateY(2rem) scale(0.94); transition: opacity 0.5s ease calc(0.75s + var(--i) * 0.15s), transform 0.7s ease calc(0.75s + var(--i) * 0.15s); }
+.mail-item.is-open .env-flap { transform: rotateX(180deg); transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) calc(0.1s + var(--i) * 0.15s); }
+.mail-item.mail-ready.is-open .contact-card { opacity: 1; transform: none; pointer-events: auto; transition: opacity 0.6s ease calc(0.55s + var(--i) * 0.15s), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.55s + var(--i) * 0.15s); }
 
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .contact-card { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chip { transition: none; }
@@ -390,16 +391,8 @@ ul { list-style: none; }
     <h2 class="h2">Let&rsquo;s talk.</h2>
     <p class="sub">Get in touch about any opportunities.</p>
 
-    <div class="mail" id="mail">
-      <div class="mail-envelope" aria-hidden="true">
-        <div class="env">
-          <span class="env-back"></span>
-          <span class="env-front"></span>
-          <span class="env-flap"></span>
-        </div>
-      </div>
-
-      <div class="contact-grid">
+    <div class="contact-grid">
+      <div class="mail-item">
         <article class="contact-card">
           <div>
             <p class="contact-label">Email</p>
@@ -410,7 +403,9 @@ ul { list-style: none; }
             <button class="chip" type="button" id="copy-email" data-email="Tabiin.Navarasa@outlook.com" aria-live="polite">Copy address</button>
           </div>
         </article>
+      </div>
 
+      <div class="mail-item">
         <article class="contact-card">
           <div>
             <p class="contact-label">LinkedIn</p>
@@ -420,7 +415,9 @@ ul { list-style: none; }
             <a class="chip primary" href="https://www.linkedin.com/in/tabiin-navarasa-656359212/" rel="noopener">Open LinkedIn</a>
           </div>
         </article>
+      </div>
 
+      <div class="mail-item">
         <article class="contact-card">
           <div>
             <p class="contact-label">GitHub</p>
@@ -496,7 +493,7 @@ ul { list-style: none; }
   var timer;
 
   function done(ok) {
-    btn.textContent = ok ? "Copied" : "Couldn\u2019t copy";
+    btn.textContent = ok ? "Copied" : "Couldn’t copy";
     clearTimeout(timer);
     timer = setTimeout(function () { btn.textContent = label; }, 2000);
   }
@@ -524,23 +521,32 @@ ul { list-style: none; }
   });
 })();
 
-/* The envelope opens when the contact section scrolls into view */
+/* One envelope per contact card: it opens when its card scrolls into view and closes when it scrolls away */
 (function () {
-  var mail = document.getElementById("mail");
-  if (!mail) return;
+  var items = document.querySelectorAll(".mail-item");
+  if (!items.length) return;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) return;
 
-  mail.classList.add("mail-ready");
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        mail.classList.add("is-open");
-        io.disconnect();
+      if (e.intersectionRatio >= 0.35) {
+        e.target.classList.add("is-open");
+      } else if (e.intersectionRatio < 0.15) {
+        e.target.classList.remove("is-open");
       }
     });
-  }, { threshold: 0.2 });
-  io.observe(mail);
+  }, { threshold: [0, 0.15, 0.35] });
+
+  items.forEach(function (item) {
+    var env = document.createElement("div");
+    env.className = "mail-envelope";
+    env.setAttribute("aria-hidden", "true");
+    env.innerHTML = '<div class="env"><span class="env-back"></span><span class="env-front"></span><span class="env-flap"></span></div>';
+    item.insertBefore(env, item.firstChild);
+    item.classList.add("mail-ready");
+    io.observe(item);
+  });
 })();
 </script>
 </body>
