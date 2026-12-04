@@ -195,6 +195,28 @@ ul { list-style: none; }
   .stage { transform: none; }
   .statement .w, .btn, .nav li a { transition: none; }
 }
+
+/* Contact */
+.close { --band-link: #2997ff; }
+.close .eyebrow { color: var(--band-muted); }
+.contact-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 1rem; margin-top: clamp(2.5rem, 6vw, 4rem); text-align: left; }
+.contact-card { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; min-height: 12rem; padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: 1.5rem; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.contact-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--band-muted); }
+.contact-value { margin-top: 0.6rem; font-size: clamp(1.05rem, 2vw, 1.2rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; overflow-wrap: anywhere; }
+.contact-text { margin-top: 0.6rem; font-size: 1.0625rem; line-height: 1.45; color: var(--band-muted); text-wrap: pretty; }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.chip { display: inline-flex; align-items: center; height: 2.5rem; padding: 0 1.1rem; border: 0; border-radius: 980px; background: rgba(255, 255, 255, 0.12); color: var(--band-fg); font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer; transition: background 0.2s, filter 0.2s; }
+.chip:hover { background: rgba(255, 255, 255, 0.2); }
+.chip.primary { background: var(--btn); color: var(--btn-fg); }
+.chip.primary:hover { background: var(--btn); filter: brightness(1.1); }
+.contact-card a:focus-visible, .contact-card button:focus-visible { outline-color: var(--band-link); }
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -340,3 +362,137 @@ ul { list-style: none; }
       </dl>
     </div>
   </section>
+</main>
+
+<footer class="close" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 class="h2">Let&rsquo;s talk.</h2>
+    <p class="sub">Get in touch about any opportunities.</p>
+
+    <div class="contact-grid">
+      <article class="contact-card">
+        <div>
+          <p class="contact-label">Email</p>
+          <p class="contact-value">Tabiin.Navarasa@outlook.com</p>
+        </div>
+        <div class="contact-actions">
+          <a class="chip primary" href="mailto:Tabiin.Navarasa@outlook.com">Send an email</a>
+          <button class="chip" type="button" id="copy-email" data-email="Tabiin.Navarasa@outlook.com" aria-live="polite">Copy address</button>
+        </div>
+      </article>
+
+      <article class="contact-card">
+        <div>
+          <p class="contact-label">LinkedIn</p>
+          <p class="contact-text">Connect with me or send a message about an opportunity.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="chip primary" href="https://www.linkedin.com/in/tabiin-navarasa-656359212/" rel="noopener">Open LinkedIn</a>
+        </div>
+      </article>
+
+      <article class="contact-card">
+        <div>
+          <p class="contact-label">GitHub</p>
+          <p class="contact-text">See my projects and code.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="chip" href="https://github.com/Tabiin24" rel="noopener">Open GitHub</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="foot">&copy; 2026 Tabiin Navarasa</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+
+  var stmt = document.getElementById("statement");
+  var words = [];
+  if (stmt && !reduce) {
+    var text = stmt.textContent.trim().split(/\s+/);
+    stmt.textContent = "";
+    text.forEach(function (t, i) {
+      var s = document.createElement("span");
+      s.className = "w";
+      s.textContent = t;
+      stmt.appendChild(s);
+      if (i < text.length - 1) stmt.appendChild(document.createTextNode(" "));
+      words.push(s);
+    });
+  }
+  var stage = document.getElementById("stage");
+
+  function update() {
+    var vh = window.innerHeight;
+    if (words.length) {
+      var r = stmt.getBoundingClientRect();
+      var t = clamp((vh * 0.88 - r.top) / (vh * 0.38 + r.height), 0, 1);
+      var n = words.length;
+      for (var i = 0; i < n; i++) {
+        var k = clamp(t * (n + 3) - i, 0, 1);
+        words[i].style.opacity = (0.3 + 0.7 * k).toFixed(3);
+      }
+    }
+    if (stage && !reduce) {
+      var sr = stage.getBoundingClientRect();
+      var p = clamp((vh - sr.top) / (vh * 0.55), 0, 1);
+      stage.style.transform = "scale(" + (0.94 + 0.06 * p).toFixed(4) + ")";
+    }
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("copy-email");
+  if (!btn) return;
+  var email = btn.getAttribute("data-email");
+  var label = btn.textContent;
+  var timer;
+
+  function done(ok) {
+    btn.textContent = ok ? "Copied" : "Couldn\u2019t copy";
+    clearTimeout(timer);
+    timer = setTimeout(function () { btn.textContent = label; }, 2000);
+  }
+
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = email;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+
+  btn.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>
